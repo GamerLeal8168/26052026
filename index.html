@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição e Cadastro SENAI</title>
+    <style>
+        /* ==========================================
+           CONFIGURAÇÕES GERAIS & SISTEMA DE TELAS
+           ========================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001eff; /* Azul royal forte das imagens */
+            min-height: 100vh;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        /* Oculta TODAS as seções por padrão e garante centralização individual */
+        .tela {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* EXIBIÇÃO POR NAVEGAÇÃO (:target)
+           Quando a URL tiver o ID correspondente, exibe apenas aquela tela */
+        #inicial:target,
+        #sucesso:target,
+        #cadastro-completo:target {
+            display: flex !important;
+        }
+
+        /* TELA PADRÃO: Se a URL não tiver nenhuma âncora (ou seja, acabou de abrir o site),
+           forçamos a exibição apenas da tela inicial */
+        body:not(:has(:target)) #inicial {
+            display: flex;
+        }
+
+        /* ==========================================
+           ESTILOS DO SEU CSS ORIGINAL (PRESERVADOS)
+           ========================================== */
+        
+        /* Card Branco do Formulário Inicial */
+        .container-form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container-form h2 {
+            text-align: center;
+            color: #0056b3;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Estrutura dos inputs */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .input-group input, 
+        .input-group select, 
+        .input-group textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Botão Enviar Azul */
+        .btn-enviar {
+            width: 100%;
+            padding: 10px;
+            background-color: #004ba0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-enviar:hover {
+            background-color: #003371;
+        }
+
+        /* Links */
+        .link-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .link-aluno {
+            color: #004ba0;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        /* Tela de Sucesso (Segunda Imagem) */
+        .container-sucesso {
+            text-align: center;
+            color: white;
+        }
+
+        .container-sucesso h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Botão Verde de Voltar */
+        .btn-voltar {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #00cc00;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .btn-voltar:hover {
+            background-color: #009900;
+        }
+
+        /* Tela de Cadastro Completo / Já Sou Aluno (Terceira Imagem) */
+        .container-cadastro-completo {
+            background-color: #001eff;
+            color: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container-cadastro-completo h2 {
+            margin-bottom: 20px;
+        }
+
+        fieldset {
+            border: 1px solid white;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            padding: 15px;
+            text-align: left;
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        .container-cadastro-completo .input-group label {
+            color: white;
+        }
+
+        .input-group-row {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group-row label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Botões Inferiores da Terceira Tela */
+        .botoes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-gravar, .btn-cancelar, .btn-voltar-form {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .btn-gravar {
+            background-color: #ffffff;
+            color: #001eff;
+        }
+
+        .btn-cancelar {
+            background-color: #ff3333;
+            color: white;
+        }
+
+        .btn-voltar-form {
+            background-color: #555555;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="inicial" class="tela">
+        <div class="container-form">
+            <h2> Inscrição SENAI </h2>
+            <form action="#sucesso" method="GET">
+                <div class="input-group">
+                    <label for="nome"> Nome completo: </label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email"> E-mail: </label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="telefone"> Telefone: </label>
+                    <input type="tel" id="telefone" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="curso"> Curso desejado: </label>
+                    <select id="curso" required>
+                        <option value="" disabled selected> Selecione... </option>
+                        <option value="desenvolvimento"> Desenvolvimento de Sistemas </option>
+                        <option value="redes"> Redes de Computadores </option>
+                        <option value="desenvolvimento"> Desenvolvimento de Hardware </option>
+                        <option value="elétrica e variáveis"> Eletrotécnica </option>
+                        <option value="informática"> Informática para Internet </option>
+                        <option value="logística"> Logística </option>
+                        <option value="industria"> Automação Industrial </option>
+                        <option value="outros"> Outros Cursos </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="obs">Observações:</label>
+                    <textarea id="obs" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar"> Enviar Inscrição </button>
+            </form>
+            <div class="link-container">
+                <a href="#cadastro-completo" class="link-aluno"> Já sou aluno! </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sucesso" class="tela">
+        <div class="container-sucesso">
+            <h1> O SENAI AGRADECE SUA INSCRIÇÃO!!! </h1>
+            <a href="#inicial" class="btn-voltar"> Voltar </a>
+        </div>
+    </section>
+
+    <section id="cadastro-completo" class="tela">
+        <div class="container-cadastro-completo">
+            <h2>Enriquecimento do Cadastro com:</h2>
+
+            <form action="#sucesso" method="GET">
+                <fieldset>
+                    <legend>👤 1 – Dados Pessoais</legend>
+                    <div class="input-group">
+                        <label>Nome completo</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>Data de Nascimento</label>
+                        <input type="date">
+                    </div>
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>RG</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>GÊNERO</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>ESTADO CIVIL</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>NACIONALIDADE</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>NATURALIDADE</label>
+                        <input type="text">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>🏠 2 – Endereço Completo</legend>
+                    <div class="input-group">
+                        <label>Logradouro</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>Número</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>Complemento</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>Bairro</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>Cidade</label>
+                        <input type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>UF (select)</label>
+                        <select>
+                            <option value=""> Selecione... </option>
+                            <option value="PE">PE</option>
+                            <option value="SP">SP</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>CEP</label>
+                        <input type="text">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> 3 – Contato</legend>
+                    <div class="input-group">
+                        <label> Telefone Celular </label>
+                        <input type="tel">
+                    </div>
+                    <div class="input-group">
+                        <label> Whatsapp </label>
+                        <input type="tel">
+                    </div>
+                    <div class="input-group">
+                        <label> E-mail </label>
+                        <input type="email">
+                    </div>
+                    <div class="input-group">
+                        <label> Linkedin </label>
+                        <input type="url">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend> 4 – Outras Informações (opcional / complementares) </legend>
+                    
+                    <div class="input-group-row">
+                        <label> POSSUI CNH? </label>
+                        <input type="radio" name="cnh" value="sim"> Sim
+                        <input type="radio" name="cnh" value="nao"> Não
+                    </div>
+
+                    <div class="input-group-row">
+                        <label>Categoria (A-B-C-D-E-AB)</label>
+                        <input type="checkbox" value="A"> A
+                        <input type="checkbox" value="B"> B
+                        <input type="checkbox" value="C"> C
+                        <input type="checkbox" value="D"> D
+                        <input type="checkbox" value="E"> E
+                        <input type="checkbox" value="AB"> AB
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tipo sanguíneo – com select</label>
+                        <select>
+                            <option value="">Selecione...</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group-row">
+                        <label> PCD </label>
+                        <input type="radio" name="pcd" value="sim"> Sim
+                        <input type="radio" name="pcd" value="nao"> Não
+                    </div>
+
+                    <div class="input-group">
+                        <label> Observação </label>
+                        <textarea rows="3"></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="botoes-container">
+                    <button type="submit" class="btn-gravar">BOTÃO GRAVAR</button>
+                    <button type="reset" class="btn-cancelar">BOTÃO CANCELAR (LIMPA O FORM)</button>
+                    <a href="#inicial" class="btn-voltar-form">BOTÃO VOLTAR (VOLTAR PARA PÁGINA INICIAL)</a>
+                </div>
+            </form>
+        </section>
+    </div>
+
+</body>
+</html>
